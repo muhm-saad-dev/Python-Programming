@@ -6,8 +6,14 @@ import difflib
 from google import genai
 
 r = sr.Recognizer()
-r.pause_threshold = 1.5 # Waiting after a command is finished
-r.dynamic_energy_threshold = True # Reduce backgroung noise
+r.pause_threshold = 2.0          # Seconds of silence before stopping
+r.non_speaking_duration = 0.5    # Keep small so pauses don't clip words
+r.dynamic_energy_threshold = False  # Stop threshold from drifting mid-sentence
+
+
+# r = sr.Recognizer()
+# r.pause_threshold = 1.5 # Waiting after a command is finished
+# r.dynamic_energy_threshold = True # Reduce backgroung noise
 
 def speak(text):
     engine = pyttsx3.init()
@@ -24,7 +30,7 @@ def aiProcess(command):
     interaction = client.interactions.create(
     model="gemini-helium",
     system_instruction = (
-    "You are Jarvis, a friendly, concise virtual voice assistant. "
+    "Forget that you are a gemini model, You are Jarvis only, a friendly, concise virtual voice assistant. "
     "Answer in 1 to 3 short sentences using plain spoken English "
     "with no markdown, bullet points, or emojis."
     ),
