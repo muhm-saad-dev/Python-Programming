@@ -89,7 +89,7 @@ if __name__ == "__main__":
                 #Listen For command
                 with sr.Microphone() as source:
                     print("Jarvis Active...")
-                    audio = r.listen(source, timeout=5, phrase_time_limit=None)
+                    audio = r.listen(source, timeout=5, phrase_time_limit=20)
                     command = r.recognize_google(audio, language="en-IN")
 
                     processCommand(command)
@@ -99,6 +99,7 @@ if __name__ == "__main__":
             continue
         except sr.UnknownValueError:
             # Speech wasn't clear enough
+            print("Could not understand audio.")
             continue
         except Exception as e:
             print("Error; {0}".format(e))
